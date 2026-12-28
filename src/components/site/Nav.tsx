@@ -32,14 +32,14 @@ export function Nav() {
   ? "backdrop-blur-xl bg-[oklch(0.05_0.005_240/0.85)] border-b border-white/10 shadow-[0_10px_40px_rgba(0,0,0,0.35)]"
   : "" }`}
     >
-      <div className="container-x flex h-20 items-center justify-between">
+      <div className="container-x flex h-20 items-center justify-between gap-2">
         <a href={`${home}#top`} className="flex items-center gap-3">
          <img
   src={logoAsset}
   alt="Crestay Group"
-  className="h-15 w-15 rounded-lg object-cover"
+  className="h-11 w-11 rounded-lg object-cover sm:h-15 sm:w-15"
 />
-         <span className="font-medium display text-base tracking-[0.15em] text-white sm:text-xl sm:tracking-[0.2em]">
+         <span className="font-medium display text-[13px] tracking-[0.1em] text-white sm:text-xl sm:tracking-[0.2em]">
             CRESTAY <span className="white-text">GROUP</span>
           </span>
         </a>
@@ -57,9 +57,9 @@ export function Nav() {
         </nav>
 
         <div className="flex items-center gap-3">
-          <div className="hidden items-center gap-1 rounded-full border border-white/10 bg-white/5 p-1 md:flex">
-            <Link to={`/${hash}`} className={`rounded-full px-3 py-1 text-xs font-semibold uppercase transition-colors ${lang === "de" ? "bg-[var(--gold)] text-[var(--onyx-deep)]" : "text-white/85 hover:text-white"}`}>DE</Link>
-            <Link to={`/ar/${hash}`} className={`rounded-full px-3 py-1 text-xs font-semibold uppercase transition-colors ${lang === "ar" ? "bg-[var(--gold)] text-[var(--onyx-deep)]" : "text-white/85 hover:text-white"}`}>AR</Link>
+          <div className="flex items-center gap-1 rounded-full border border-white/10 bg-white/5 p-0.5 sm:p-1">
+            <Link to={`/${hash}`} className={`rounded-full px-2 py-1 text-[11px] font-semibold uppercase transition-colors sm:px-3 sm:text-xs ${lang === "de" ? "bg-[var(--gold)] text-[var(--onyx-deep)]" : "text-white/85 hover:text-white"}`}>DE</Link>
+            <Link to={`/ar/${hash}`} className={`rounded-full px-2 py-1 text-[11px] font-semibold uppercase transition-colors sm:px-3 sm:text-xs ${lang === "ar" ? "bg-[var(--gold)] text-[var(--onyx-deep)]" : "text-white/85 hover:text-white"}`}>AR</Link>
           </div>
           <button
             className="text-white lg:hidden"

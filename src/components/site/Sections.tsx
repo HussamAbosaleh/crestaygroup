@@ -226,7 +226,7 @@ export function Ventures() {
           <motion.div {...fade} className="group relative flex flex-col overflow-hidden rounded-2xl border border-[oklch(0.88_0.008_200)] bg-white p-8 shadow-[0_18px_50px_-32px_rgba(0,0,0,0.45)] transition-all hover:-translate-y-1 hover:border-[var(--gold)] md:p-10">
             <img src={crestayWebsite} width={1200} height={540} alt="Startseite von crestay.com" className="w-full rounded-xl border border-border"/>
             <h3 className="mt-8 font-display text-3xl text-foreground">Crestay</h3><p className="mt-2 text-sm text-muted-foreground">{t("ven.crestay.tag")}</p>
-            <a href="https://crestay.com" target="_blank" rel="noopener noreferrer" className="mt-8 inline-flex items-center justify-center gap-2 rounded-full bg-[var(--gold)] px-6 py-3 text-sm font-semibold text-[var(--onyx-deep)] transition-all hover:bg-[var(--gold-soft)]">{t("ven.visit")}<ArrowUpRight size={16}/></a>
+            <a href="https://www.crestay.com/" target="_blank" rel="noopener noreferrer" className="mt-8 inline-flex items-center justify-center gap-2 rounded-full bg-[var(--gold)] px-6 py-3 text-sm font-semibold text-[var(--onyx-deep)] transition-all hover:bg-[var(--gold-soft)]">{t("ven.visit")}<ArrowUpRight size={16}/></a>
           </motion.div>
           <motion.div {...fade} transition={{...fade.transition,delay:0.1}} className="group relative flex flex-col overflow-hidden rounded-2xl border border-[oklch(0.88_0.008_200)] bg-white p-8 shadow-[0_18px_50px_-32px_rgba(0,0,0,0.45)] transition-all hover:-translate-y-1 hover:border-[var(--gold)] md:p-10">
             <img src={nexusDashboard} width={1600} height={742} alt="Crestay Nexus: Dashboard mit Beispieldaten" className="w-full rounded-xl border border-border"/><div className="mt-2 text-xs uppercase tracking-widest text-muted-foreground">{t("ven.example")}</div>
@@ -297,10 +297,10 @@ export function Contact() {
               </a>
             </div>
             <div className="flex items-center gap-4">
-              <a href="https://crestaygroup.com" target="_blank" rel="noopener noreferrer">
+              <a href="https://www.crestaygroup.com/" target="_blank" rel="noopener noreferrer" aria-label="Crestay Group – Startseite">
                 <Globe className="text-[var(--gold)]" size={20} />
               </a>
-              <span>crestaygroup.com</span>
+              <a href="https://www.crestaygroup.com/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1">crestaygroup.com<ArrowUpRight size={13} aria-hidden="true" /></a>
             </div>
           </div>
 
@@ -326,10 +326,11 @@ export function Contact() {
 
   {(["name", "email", "company"] as const).map((f) => (
     <div key={f}>
-      <label className="mb-2 block text-xs font-semibold uppercase tracking-widest text-white/60">
+      <label htmlFor={`contact-${f}`} className="mb-2 block text-xs font-semibold uppercase tracking-widest text-white/60">
         {t(`contact.${f}`)}
       </label>
       <input
+        id={`contact-${f}`}
         name={f}
         required={f !== "company"}
         type={f === "email" ? "email" : "text"}
@@ -340,10 +341,11 @@ export function Contact() {
   ))}
 
   <div>
-    <label className="mb-2 block text-xs font-semibold uppercase tracking-widest text-white/60">
+    <label htmlFor="contact-message" className="mb-2 block text-xs font-semibold uppercase tracking-widest text-white/60">
       {t("contact.message")}
     </label>
     <textarea
+      id="contact-message"
       name="message"
       required
       rows={5}
@@ -379,7 +381,7 @@ export function Footer() {
                 CRESTAY <span className="white-text">GROUP</span>
               </span>
             </div>
-            <p className="mt-4 max-w-sm text-sm text-white/50">{t("footer.tag")}</p>
+            <p className="mt-4 max-w-sm text-sm text-white/50">{t("footer.tag")} <a href="https://www.crestay.com/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-white/70 hover:text-[var(--gold)]">crestay.com<ArrowUpRight size={13} aria-hidden="true" /></a></p>
             <div className="mt-6">
               <div className="mb-3 text-xs font-semibold uppercase tracking-[0.25em] text-[var(--gold)]">
                 {t("footer.follow")}
@@ -460,10 +462,10 @@ export function Footer() {
                 </a>
               </li>
               <li className="flex items-center gap-3">
-                <a href="https://crestaygroup.com" target="_blank" rel="noopener noreferrer">
+                <a href="https://www.crestaygroup.com/" target="_blank" rel="noopener noreferrer" aria-label="Crestay Group – Startseite">
                   <Globe size={16} className="text-[var(--gold)]" />
                 </a>
-                <span>crestaygroup.com</span>
+                <a href="https://www.crestaygroup.com/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1">crestaygroup.com<ArrowUpRight size={13} aria-hidden="true" /></a>
               </li>
             </ul>
           </div>
