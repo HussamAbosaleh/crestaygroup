@@ -1,5 +1,4 @@
 import { ArrowLeft } from "lucide-react";
-import { Footer } from "./Sections";
 import { useI18n } from "../../lib/i18n";
 import { Nav } from "./Nav";
 
@@ -10,9 +9,10 @@ export function LegalPage({
 }) {
   const { t } = useI18n();
 
-  const sections = Array.from({ length: 8 }, (_, i) => ({
-    t: t(`${type}.s${i + 1}.t`),
-    b: t(`${type}.s${i + 1}.b`),
+  const sectionNumbers = type === "privacy" ? Array.from({ length: 12 }, (_, i) => i + 1) : [1, 2, 3, 9, 4, 5, 6, 7, 8];
+  const sections = sectionNumbers.map((number) => ({
+    t: t(`${type}.s${number}.t`),
+    b: t(`${type}.s${number}.b`),
   }));
 
   return (
@@ -62,7 +62,6 @@ export function LegalPage({
         </div>
       </section>
 
-      <Footer />
     </main>
   );
 }

@@ -31,11 +31,11 @@ const TikTok = ({ size = 18 }: IconProps) => (
 );
 
 export const socials = [
-  { name: "Facebook", url: "https://facebook.com/crestaygroup", Icon: Facebook },
-  { name: "Instagram", url: "https://instagram.com/crestaygroup", Icon: Instagram },
-  { name: "TikTok", url: "https://tiktok.com/@crestay.group", Icon: TikTok },
-  { name: "LinkedIn", url: "https://linkedin.com/in/crestay-group", Icon: Linkedin },
-  { name: "GitHub", url: "https://github.com/crestaygroup", Icon: Github },
+  { name: "Facebook", url: "", Icon: Facebook },
+  { name: "Instagram", url: "", Icon: Instagram },
+  { name: "TikTok", url: "", Icon: TikTok },
+  { name: "LinkedIn", url: "", Icon: Linkedin },
+  { name: "GitHub", url: "", Icon: Github },
 ];
 
 export function SocialLinks({ variant = "dark" }: { variant?: "dark" | "light" }) {
@@ -45,17 +45,14 @@ export function SocialLinks({ variant = "dark" }: { variant?: "dark" | "light" }
       : "border-border bg-card text-muted-foreground hover:border-[var(--gold)] hover:text-[var(--gold)]";
   return (
     <div className="flex flex-wrap items-center gap-3">
-      {socials.map(({ name, url, Icon }) => (
-        <a
+      {socials.map(({ name, Icon }) => (
+        <span
           key={name}
-          href={url}
-          target="_blank"
-          rel="noopener noreferrer"
           aria-label={name}
           className={`flex h-10 w-10 items-center justify-center rounded-full border transition-all hover:-translate-y-0.5 ${base}`}
         >
           <Icon size={18} />
-        </a>
+        </span>
       ))}
     </div>
   );

@@ -1,19 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-
-  <url>
-    <loc>https://crestaygroup.com/</loc>
-    <priority>1.0</priority>
-  </url>
-
-  <url>
-    <loc>https://crestaygroup.com/legal-notice</loc>
-    <priority>0.5</priority>
-  </url>
-
-  <url>
-    <loc>https://crestaygroup.com/privacy-policy</loc>
-    <priority>0.5</priority>
-  </url>
-
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://www.crestaygroup.com/</loc><xhtml:link rel="alternate" hreflang="de" href="https://www.crestaygroup.com/"/><xhtml:link rel="alternate" hreflang="ar" href="https://www.crestaygroup.com/ar"/><xhtml:link rel="alternate" hreflang="x-default" href="https://www.crestaygroup.com/"/></url>
+  <url><loc>https://www.crestaygroup.com/ar</loc><xhtml:link rel="alternate" hreflang="de" href="https://www.crestaygroup.com/"/><xhtml:link rel="alternate" hreflang="ar" href="https://www.crestaygroup.com/ar"/><xhtml:link rel="alternate" hreflang="x-default" href="https://www.crestaygroup.com/"/></url>
+  <url><loc>https://www.crestaygroup.com/privacy</loc></url><url><loc>https://www.crestaygroup.com/ar/privacy</loc></url>
+  <url><loc>https://www.crestaygroup.com/legal-notice</loc></url><url><loc>https://www.crestaygroup.com/ar/legal-notice</loc></url>
 </urlset>
