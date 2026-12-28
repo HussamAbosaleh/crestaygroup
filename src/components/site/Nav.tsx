@@ -39,7 +39,7 @@ export function Nav() {
   alt="Crestay Group"
   className="h-15 w-15 rounded-lg object-cover"
 />
-         <span className="hidden font-medium display text-xl tracking-[0.2em] text-white sm:block">
+         <span className="font-medium display text-base tracking-[0.15em] text-white sm:text-xl sm:tracking-[0.2em]">
             CRESTAY <span className="white-text">GROUP</span>
           </span>
         </a>

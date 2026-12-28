@@ -31,7 +31,7 @@ export function LegalPage({
             {t("legal.back")}
           </a>
 
-          <h1 className="mt-6 font-display text-4xl text-white md:text-6xl">
+          <h1 className="mt-6 font-display text-3xl text-white sm:text-4xl md:text-6xl">
             {t(`${type}.title`)}
           </h1>
 

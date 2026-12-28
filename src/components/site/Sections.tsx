@@ -5,7 +5,7 @@ import heroGroup from "../../assets/hero-group.jpg";
 import nexusDashboard from "../../assets/nexus-dashboard.webp";
 import crestayWebsite from "../../assets/crestay-website.jpg";
 import logoAsset2 from "../../assets/logo2.png";
-import logoAsset3 from "../../assets/logo3.png";
+
 import { useI18n } from "../../lib/i18n";
 import { Link } from "react-router-dom";
 import {
@@ -48,29 +48,43 @@ function Kicker({ children }: { children: React.ReactNode }) {
 }
 
 export function Hero() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
+  const dark = lang === "ar" ? "to left" : "to right";
   return (
-    <section id="top" className="section-dark relative overflow-hidden pt-32 pb-24 md:pt-44 md:pb-32">
-      <div className="absolute inset-0 grid-bg" />
-      <div className="absolute -top-40 left-1/2 h-[600px] w-[600px] -translate-x-1/2 rounded-full bg-[var(--gold)] opacity-[0.06] blur-3xl" />
-      <div
-        className="absolute inset-0 opacity-[0.04]"
+    <section id="top" className="section-dark relative overflow-hidden pt-44 pb-24 md:pt-56 md:pb-36">
+      <img
+        src={heroGroup}
+        width={1600}
+        height={900}
+        alt="Crestay Group: zwei Glasfl&#228;chen, verbunden durch einen goldenen Bogen"
+        className="absolute inset-0"
         style={{
-          backgroundImage:
-            "linear-gradient(to right, white 1px, transparent 1px), linear-gradient(to bottom, white 1px, transparent 1px)",
-          backgroundSize: "80px 80px",
+          width: "100%",
+          height: "100%",
+          objectFit: "cover",
+          objectPosition: "72% center",
+          transform: lang === "ar" ? "scaleX(-1)" : undefined,
         }}
       />
-
-      <div className="container-x relative grid items-center gap-12 md:grid-cols-2">
-        <motion.div {...fade}>
+      <div
+        className="absolute inset-0"
+        style={{
+          background: `linear-gradient(${dark}, oklch(0.05 0.005 240) 0%, oklch(0.05 0.005 240 / 0.94) 40%, oklch(0.05 0.005 240 / 0.45) 70%, transparent 100%)`,
+        }}
+      />
+      <div
+        className="absolute inset-0 md:hidden"
+        style={{ background: "oklch(0.05 0.005 240 / 0.55)" }}
+      />
+      <div className="container-x relative">
+        <motion.div {...fade} className="max-w-2xl">
           <Kicker>{t("hero.kicker")}</Kicker>
           <h1 className="font-display text-5xl leading-[1.05] tracking-tight text-white md:text-6xl">{t("hero.title")}</h1>
-          <p className="mt-8 max-w-xl text-lg text-white/60 md:text-xl">{t("hero.sub")}</p>
-          <div className="mt-10 flex flex-col gap-4 sm:flex-row"><a href="#ventures" className="group inline-flex items-center gap-2 rounded-full bg-[var(--gold)] px-7 py-3.5 text-sm font-semibold text-[var(--onyx-deep)]">{t("hero.cta1")}<ArrowUpRight size={16}/></a><a href="#contact" className="inline-flex items-center gap-2 rounded-full border border-[var(--gold)]/40 px-7 py-3.5 text-sm font-semibold text-white">{t("hero.cta2")}</a></div>
-          <div className="mt-10 text-xs font-semibold uppercase tracking-[0.25em] text-white/50">{t("hero.tags1")} • {t("hero.tags2")} • {t("hero.tags3")} • {t("hero.tags4")}</div>
+          <p className="mt-8 max-w-xl text-lg text-white/70 md:text-xl">{t("hero.sub")}</p>
+          <div className="mt-10 flex flex-wrap items-center gap-3"><a href="#ventures" className="group inline-flex items-center gap-2 rounded-full bg-[var(--gold)] px-7 py-3.5 text-sm font-semibold text-[var(--onyx-deep)]">{t("hero.cta1")}<ArrowUpRight size={16}/></a><a href="#contact" className="inline-flex items-center gap-2 rounded-full border border-[var(--gold)]/40 px-7 py-3.5 text-sm font-semibold text-white">{t("hero.cta2")}</a></div>
+          <div className="mt-10 text-xs font-semibold uppercase tracking-[0.25em] text-white/60">{t("hero.tags1")} &#8226; {t("hero.tags2")} &#8226; {t("hero.tags3")} &#8226; {t("hero.tags4")}</div>
         </motion.div>
-        <motion.div {...fade} className="relative"><img src={heroGroup} width={1600} height={900} alt="Crestay Group: zwei Glasflächen, verbunden durch einen goldenen Bogen" className="w-full rounded-2xl"/></motion.div>      </div>
+      </div>
     </section>
   );
 }
@@ -193,7 +207,7 @@ export function Structure() {
           <div className="rounded-full border border-[var(--gold)]/40 bg-[var(--gold)]/10 px-6 py-3 font-display text-lg tracking-wide text-white">CRESTAY <span className="gold-text">GROUP</span></div>
           <div className="my-4 h-8 w-px bg-gradient-to-b from-[var(--gold)]/60 to-transparent" />
           <div className="grid w-full gap-6 md:grid-cols-2">
-            {[{image:logoAsset2,title:t("struct.crestay.t"),body:t("struct.crestay.b")},{image:logoAsset3,title:"Crestay Nexus",body:t("struct.nexus")}].map(item=><motion.div key={item.title} {...fade} className="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] p-8 text-center transition-all hover:-translate-y-1 hover:border-[var(--gold)]/40"><div className="mx-auto flex h-28 w-28 items-center justify-center rounded-xl bg-[var(--onyx-deep)]"><img src={item.image} alt="" className="h-25 w-25 rounded-md"/></div><h3 className="mt-6 font-display text-2xl text-white">{item.title}</h3><p className="mt-2 text-sm text-white/60">{item.body}</p></motion.div>)}
+            {[{image:logoAsset2,title:t("struct.crestay.t"),body:t("struct.crestay.b")},{image:logoAsset,title:"Crestay Nexus",body:t("struct.nexus")}].map(item=><motion.div key={item.title} {...fade} className="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] p-8 text-center transition-all hover:-translate-y-1 hover:border-[var(--gold)]/40"><div className="mx-auto flex h-28 w-28 items-center justify-center rounded-xl bg-[var(--onyx-deep)]"><img src={item.image} alt="" className="h-25 w-25 rounded-md"/></div><h3 className="mt-6 font-display text-2xl text-white">{item.title}</h3><p className="mt-2 text-sm text-white/60">{item.body}</p></motion.div>)}
           </div>
         </div>
       </div>
@@ -386,13 +400,13 @@ export function Footer() {
     </li>
 
     <li>
-      <a href={`${home}#struktur`} className="hover:text-[var(--gold)]">
+      <a href={`${home}#structure`} className="hover:text-[var(--gold)]">
         {t("nav.structure")}
       </a>
     </li>
 
     <li>
-      <a href={`${home}#projekte`} className="hover:text-[var(--gold)]">
+      <a href={`${home}#ventures`} className="hover:text-[var(--gold)]">
         {t("nav.ventures")}
       </a>
     </li>
@@ -404,7 +418,7 @@ export function Footer() {
     </li>
 
     <li>
-      <a href={`${home}#kontakt`} className="hover:text-[var(--gold)]">
+      <a href={`${home}#contact`} className="hover:text-[var(--gold)]">
         {t("nav.contact")}
       </a>
     </li>
@@ -419,6 +433,12 @@ export function Footer() {
   <Link to="/legal-notice" className="hover:text-[var(--gold)]">
     {t("footer.imprint")}
   </Link>
+</li>
+
+<li>
+  <button type="button" onClick={()=>window.dispatchEvent(new Event("open-cookie-settings"))} className="hover:text-[var(--gold)]">
+    {t("footer.cookie")}
+  </button>
 </li>
   </ul>
 </div>

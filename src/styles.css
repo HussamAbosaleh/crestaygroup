@@ -146,4 +146,11 @@ img,video{max-width:100%;height:auto}
 .faq-item summary{cursor:pointer;font-weight:600;list-style:none}
 .faq-item summary::-webkit-details-marker{display:none}
 .faq-item summary::after{content:"+";color:var(--gold);float:right}
-.faq-item[open] summary::after{content:"?"}
+.faq-item[open] summary::after{content:"\2212"}
+
+.cookie-banner{position:fixed;z-index:60;left:20px;right:20px;bottom:20px;padding:18px 22px;background:#101010;color:white;border:1px solid #555;border-radius:12px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.cookie-banner div{display:flex;gap:10px}
+.cookie-banner button{min-width:120px;padding:10px 18px;border:1px solid var(--gold);border-radius:8px;font-weight:600;background:#111;color:white}
+.cookie-banner button:last-child{background:var(--gold);color:#111}
+.cookie-banner button:focus-visible,.floating-actions :focus-visible{outline:3px solid white;outline-offset:3px}
+@media(max-width:700px){.cookie-banner{left:12px;right:12px;bottom:12px;display:block}.cookie-banner div{margin-top:12px}.cookie-banner button{flex:1;min-width:0}}
