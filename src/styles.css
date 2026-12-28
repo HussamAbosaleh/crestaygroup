@@ -143,3 +143,7 @@ html[dir="rtl"] body{font-family:var(--font-arabic)}
 section[id]{scroll-margin-top:96px}
 html,body{max-width:100%;overflow-x:hidden}
 img,video{max-width:100%;height:auto}
+.faq-item summary{cursor:pointer;font-weight:600;list-style:none}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:"+";color:var(--gold);float:right}
+.faq-item[open] summary::after{content:"?"}

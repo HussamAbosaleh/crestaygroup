@@ -1,7 +1,9 @@
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import logoAsset from "../../assets/logo.png";
-import logoAsset1 from "../../assets/logo1.png";
+import heroGroup from "../../assets/hero-group.jpg";
+import nexusDashboard from "../../assets/nexus-dashboard.webp";
+import crestayWebsite from "../../assets/crestay-website.jpg";
 import logoAsset2 from "../../assets/logo2.png";
 import logoAsset3 from "../../assets/logo3.png";
 import { useI18n } from "../../lib/i18n";
@@ -22,7 +24,6 @@ import {
   TrendingUp,
   Mail,
   MapPin,
-  Check,
   Globe,
 } from "lucide-react";
 
@@ -61,51 +62,15 @@ export function Hero() {
         }}
       />
 
-      <div className="container-x relative">
-        <motion.div {...fade} className="mx-auto max-w-4xl text-center">
+      <div className="container-x relative grid items-center gap-12 md:grid-cols-2">
+        <motion.div {...fade}>
           <Kicker>{t("hero.kicker")}</Kicker>
-          <h1 className="font-display text-5xl leading-[1.05] tracking-tight text-white md:text-6xl lg:text-[5rem]">
-            {t("hero.title")}
-          </h1>
-          <p className="mx-auto mt-8 max-w-2xl text-lg text-white/60 md:text-xl">
-            {t("hero.sub")}
-          </p>
-          <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
-            <a
-              href="#ventures"
-              className="group inline-flex items-center gap-2 rounded-full bg-[var(--gold)] px-7 py-3.5 text-sm font-semibold text-[var(--onyx-deep)] transition-all hover:bg-[var(--gold-soft)] hover:shadow-[0_10px_40px_-10px_oklch(0.78_0.12_80/0.6)]"
-            >
-              {t("hero.cta1")}
-              <ArrowUpRight size={16} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </a>
-            <a
-              href="#contact"
-              className="inline-flex items-center gap-2 rounded-full border border-[var(--gold)]/40 px-7 py-3.5 text-sm font-semibold text-white hover:bg-[var(--gold)] hover:text-[var(--onyx-deep)]"
-            >
-
-              {t("hero.cta2")}
-            </a>
-          </div>
+          <h1 className="font-display text-5xl leading-[1.05] tracking-tight text-white md:text-6xl">{t("hero.title")}</h1>
+          <p className="mt-8 max-w-xl text-lg text-white/60 md:text-xl">{t("hero.sub")}</p>
+          <div className="mt-10 flex flex-col gap-4 sm:flex-row"><a href="#ventures" className="group inline-flex items-center gap-2 rounded-full bg-[var(--gold)] px-7 py-3.5 text-sm font-semibold text-[var(--onyx-deep)]">{t("hero.cta1")}<ArrowUpRight size={16}/></a><a href="#contact" className="inline-flex items-center gap-2 rounded-full border border-[var(--gold)]/40 px-7 py-3.5 text-sm font-semibold text-white">{t("hero.cta2")}</a></div>
+          <div className="mt-10 text-xs font-semibold uppercase tracking-[0.25em] text-white/50">{t("hero.tags1")} • {t("hero.tags2")} • {t("hero.tags3")} • {t("hero.tags4")}</div>
         </motion.div>
-        <br />
-                 <div className="mt-6 text-xs font-semibold flex items-center justify-center uppercase tracking-[0.25em] text-white/50">
-                  {t("hero.tags1")} • {t("hero.tags2")} • {t("hero.tags3")} • {t("hero.tags4")}
-                </div>
-
-        <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 1, delay: 0.3 }}
-          className="mt-8 flex items-center justify-center w-full"
-        >
-          <img src={logoAsset1} alt="" aria-hidden className="w-full max-w-5xl opacity-95"
-style={{
-  maskImage: "radial-gradient(circle, white 65%, transparent 100%)",
-  WebkitMaskImage: "radial-gradient(circle, white 65%, transparent 100%)"
-}} />
-        </motion.div>
-      </div>
+        <motion.div {...fade} className="relative"><img src={heroGroup} width={1600} height={900} alt="Crestay Group: zwei Glasflächen, verbunden durch einen goldenen Bogen" className="w-full rounded-2xl"/></motion.div>      </div>
     </section>
   );
 }
@@ -127,12 +92,12 @@ export function About() {
           </p>
           <div className="mt-10 grid grid-cols-3 gap-11">
             {[
-  { n: t("about.stat.media"), l: "" },
-  { n: t("about.stat.technology"), l: "" },
-  { n: t("about.stat.ai"), l: "" },
+  { n: t("about.stat.media"), l: t("about.stat.media.l") },
+  { n: t("about.stat.technology"), l: t("about.stat.technology.l") },
+  { n: t("about.stat.ai"), l: t("about.stat.ai.l") },
 ].map((s) => (
               <div key={s.l} className="border-t border-border pt-4">
-                <div className="font-display text--xl text-foreground md:text-2xl">{s.n}</div>
+                <div className="font-display text-xl text-foreground md:text-2xl">{s.n}</div>
                 <div className="mt-1 text-xs uppercase tracking-widest text-muted-foreground">{s.l}</div>
               </div>
             ))}
@@ -223,28 +188,13 @@ export function Structure() {
     <section id="structure" className="section-dark relative py-24 md:py-32">
       <div className="absolute inset-0 grid-bg" />
       <div className="container-x relative">
-        <motion.div {...fade} className="mx-auto max-w-2xl text-center">
-          <Kicker>{t("struct.kicker")}</Kicker>
-          <h2 className="text-4xl text-white md:text-5xl">{t("struct.title")}</h2>
-        </motion.div>
-
+        <motion.div {...fade} className="mx-auto max-w-2xl text-center"><Kicker>{t("struct.kicker")}</Kicker><h2 className="text-4xl text-white md:text-5xl">{t("struct.title")}</h2></motion.div>
         <div className="mt-16 flex flex-col items-center">
-          <div className="rounded-full border border-[var(--gold)]/40 bg-[var(--gold)]/10 px-6 py-3 font-display text-lg tracking-wide text-white">
-            CRESTAY <span className="gold-text">GROUP</span>
-          </div>
+          <div className="rounded-full border border-[var(--gold)]/40 bg-[var(--gold)]/10 px-6 py-3 font-display text-lg tracking-wide text-white">CRESTAY <span className="gold-text">GROUP</span></div>
           <div className="my-4 h-8 w-px bg-gradient-to-b from-[var(--gold)]/60 to-transparent" />
-
-          <motion.div
-            {...fade}
-            className="group relative w-full max-w-md overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] p-8 text-center transition-all hover:-translate-y-1 hover:border-[var(--gold)]/40"
-          >
-            <div className="mx-auto flex h-28 w-28 items-center justify-center rounded-xl bg-[var(--onyx-deep)]">
-              <img src={logoAsset2} alt="" className="h-25 w-25 rounded-md" />
-            </div>
-            <h3 className="mt-6 font-display text-2xl text-white">{t("struct.crestay.t")}</h3>
-            <p className="mt-2 text-sm text-white/60">{t("struct.crestay.b")}</p>
-            <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[var(--gold)] to-transparent opacity-0 transition-opacity group-hover:opacity-100" />
-          </motion.div>
+          <div className="grid w-full gap-6 md:grid-cols-2">
+            {[{image:logoAsset2,title:t("struct.crestay.t"),body:t("struct.crestay.b")},{image:logoAsset3,title:"Crestay Nexus",body:t("struct.nexus")}].map(item=><motion.div key={item.title} {...fade} className="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] p-8 text-center transition-all hover:-translate-y-1 hover:border-[var(--gold)]/40"><div className="mx-auto flex h-28 w-28 items-center justify-center rounded-xl bg-[var(--onyx-deep)]"><img src={item.image} alt="" className="h-25 w-25 rounded-md"/></div><h3 className="mt-6 font-display text-2xl text-white">{item.title}</h3><p className="mt-2 text-sm text-white/60">{item.body}</p></motion.div>)}
+          </div>
         </div>
       </div>
     </section>
@@ -253,127 +203,29 @@ export function Structure() {
 
 export function Ventures() {
   const { t } = useI18n();
-  const services = ["ven.s.web", "ven.s.ecom", "ven.s.auto", "ven.s.ai"];
   return (
     <section id="ventures" className="bg-background py-24 md:py-32">
       <div className="container-x">
-        <motion.div {...fade} className="mx-auto max-w-2xl text-center">
-          <Kicker>{t("ven.kicker")}</Kicker>
-          <h2 className="text-4xl text-foreground md:text-5xl">{t("ven.title")}</h2>
-        </motion.div>
-
+        <motion.div {...fade} className="mx-auto max-w-2xl text-center"><Kicker>{t("ven.kicker")}</Kicker><h2 className="text-4xl text-foreground md:text-5xl">{t("ven.title")}</h2></motion.div>
         <div className="mt-16 grid gap-6 md:grid-cols-2">
-          {/* Crestay venture card */}
-          <motion.div
-            {...fade}
-            className="group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-card p-8 transition-all hover:-translate-y-1 hover:border-[var(--gold)] hover:shadow-[0_30px_80px_-40px_oklch(0.78_0.12_80/0.4)] md:p-10"
-          >
-            <div className="flex items-center justify-between">
-              <div className="flex h-27 w-27 items-center justify-center rounded-xl bg-[var(--onyx-deep)]">
-                <img src={logoAsset2} alt="" className="h-25 w-25 rounded-md" />
-              </div>
-              {t("ven.status.active") && <span className="rounded-full bg-[var(--gold)]/15 px-3 py-1 text-[10px] font-semibold uppercase tracking-widest text-[var(--gold)]">{t("ven.status.active")}</span>}
-            </div>
-            <h3 className="mt-8 font-display text-3xl text-foreground">Crestay</h3>
-            <p className="mt-2 text-sm text-muted-foreground">{t("ven.crestay.tag")}</p>
-
-            <div className="mt-6 border-t border-border pt-6">
-              
-              <div className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--gold)]">
-                {t("ven.services")}
-              </div>
-              <ul className="mt-4 grid gap-2 sm:grid-cols-2">
-                {services.map((s) => (
-                  <li key={s} className="flex items-center gap-2 text-sm text-foreground/80">
-                    <Check size={14} className="text-[var(--gold)]" />
-                    {t(s)}
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <a
-              href="https://crestay.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-8 inline-flex items-center justify-center gap-2 rounded-full bg-[var(--gold)] px-6 py-3 text-sm font-semibold text-[var(--onyx-deep)] transition-all hover:bg-[var(--gold-soft)]"
-            >
-              {t("ven.visit")}
-              <ArrowUpRight size={16} />
-            </a>
+          <motion.div {...fade} className="group relative flex flex-col overflow-hidden rounded-2xl border border-[oklch(0.88_0.008_200)] bg-white p-8 shadow-[0_18px_50px_-32px_rgba(0,0,0,0.45)] transition-all hover:-translate-y-1 hover:border-[var(--gold)] md:p-10">
+            <img src={crestayWebsite} width={1200} height={540} alt="Startseite von crestay.com" className="w-full rounded-xl border border-border"/>
+            <h3 className="mt-8 font-display text-3xl text-foreground">Crestay</h3><p className="mt-2 text-sm text-muted-foreground">{t("ven.crestay.tag")}</p>
+            <a href="https://crestay.com" target="_blank" rel="noopener noreferrer" className="mt-8 inline-flex items-center justify-center gap-2 rounded-full bg-[var(--gold)] px-6 py-3 text-sm font-semibold text-[var(--onyx-deep)] transition-all hover:bg-[var(--gold-soft)]">{t("ven.visit")}<ArrowUpRight size={16}/></a>
           </motion.div>
-
-          {/* Upcoming venture */}
-          <motion.div
-            {...fade}
-            transition={{ ...fade.transition, delay: 0.1 }}
-            className="group relative flex flex-col overflow-hidden rounded-2xl border border-dashed border-border bg-card/50 p-8 transition-all hover:-translate-y-1 hover:border-[var(--gold)]/50 md:p-10"
-          >
-            
-            <div className="flex items-center justify-between">
-              <div className="flex h-27 w-27 items-center justify-center rounded-xl bg-muted">
-                <img src={logoAsset3} alt="" className="h-25 w-25 rounded-md" />
-              </div>
-              <span className="rounded-full bg-muted px-3 py-1 text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">
-                {t("ven.status.dev")}
-              </span>
-            </div>
-            <h3 className="mt-8 font-display text-3xl text-foreground">{t("ven.upcoming.t")}</h3>
-            <p className="mt-2 text-sm text-muted-foreground">{t("ven.upcoming.b")}</p>
-            <div className="mt-auto pt-10 text-xs uppercase tracking-widest text-muted-foreground/70">
-              ✦ Coming Soon
-            </div>
+          <motion.div {...fade} transition={{...fade.transition,delay:0.1}} className="group relative flex flex-col overflow-hidden rounded-2xl border border-[oklch(0.88_0.008_200)] bg-white p-8 shadow-[0_18px_50px_-32px_rgba(0,0,0,0.45)] transition-all hover:-translate-y-1 hover:border-[var(--gold)] md:p-10">
+            <img src={nexusDashboard} width={1600} height={742} alt="Crestay Nexus: Dashboard mit Beispieldaten" className="w-full rounded-xl border border-border"/><div className="mt-2 text-xs uppercase tracking-widest text-muted-foreground">{t("ven.example")}</div>
+            <h3 className="mt-8 font-display text-3xl text-foreground">{t("ven.upcoming.t")}</h3><p className="mt-2 text-sm text-muted-foreground">{t("ven.upcoming.b")}</p><span className="mt-auto pt-8 text-[10px] font-semibold uppercase tracking-widest text-[var(--gold)]">{t("ven.own")}</span>
           </motion.div>
         </div>
       </div>
     </section>
   );
 }
-
 export function Strategy() {
   const { t } = useI18n();
-  const items = [
-    { y: "2025", k: "strat.2026" },
-    { y: "2026", k: "strat.2027" },
-    { y: "2027", k: "strat.2028" },
-    { y: "∞", k: "strat.future" },
-  ];
-  return (
-    <section id="strategy" className="section-dark relative py-24 md:py-32">
-      <div className="absolute inset-0 grid-bg" />
-      <div className="container-x relative">
-        <motion.div {...fade} className="mx-auto max-w-2xl text-center">
-          <Kicker>{t("strat.kicker")}</Kicker>
-          <h2 className="text-4xl text-white md:text-5xl">{t("strat.title")}</h2>
-        </motion.div>
-
-        <div className="relative mx-auto mt-20 max-w-4xl">
-          <div className="absolute left-4 top-0 h-full w-px bg-gradient-to-b from-[var(--gold)]/60 via-[var(--gold)]/20 to-transparent md:left-1/2" />
-          <div className="space-y-12">
-            {items.map((it, i) => (
-              <motion.div
-                key={it.y}
-                {...fade}
-                transition={{ ...fade.transition, delay: i * 0.1 }}
-                className={`relative flex items-start gap-6 md:gap-0 ${
-                  i % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"
-                }`}
-              >
-                <div className="absolute left-4 h-3 w-3 -translate-x-1/2 rounded-full bg-[var(--gold)] ring-4 ring-[var(--onyx-deep)] md:left-1/2" />
-                <div className={`pl-12 md:w-1/2 ${i % 2 === 0 ? "md:pr-12 md:text-right" : "md:pl-12"} md:pl-0`}>
-                  <div className="font-display text-5xl gold-text md:text-6xl">{it.y}</div>
-                  <p className="mt-2 text-lg text-white/70">{t(it.k)}</p>
-                </div>
-                <div className="hidden md:block md:w-1/2" />
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
-  );
+  return <section id="strategy" className="section-dark relative py-24 md:py-32"><div className="absolute inset-0 grid-bg"/><div className="container-x relative"><motion.div {...fade} className="mx-auto max-w-2xl text-center"><Kicker>{t("strat.kicker")}</Kicker><h2 className="text-4xl text-white md:text-5xl">{t("strat.title")}</h2></motion.div><div className="mt-16 grid gap-6 md:grid-cols-3">{[["2026","Crestay"],["2027","Crestay Nexus"],["2028",t("strat.future")]].map(([k,titel])=><motion.div key={k} {...fade} className="rounded-2xl border border-white/10 bg-white/[0.03] p-8"><div className="font-display text-2xl text-white">{titel}</div><p className="mt-3 text-sm leading-relaxed text-white/60">{t(`strat.${k}`)}</p></motion.div>)}</div></div></section>;
 }
-
 const whyIcons = [TrendingUp, Code2, Layers, Award, Leaf];
 
 export function Why() {
@@ -386,7 +238,7 @@ export function Why() {
           <h2 className="text-4xl text-foreground md:text-5xl">{t("why.title")}</h2>
         </motion.div>
         <div className="mt-16 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {[1, 2, 3, 4, 5].map((n, i) => {
+          {[1, 2, 3, 4].map((n, i) => {
             const Icon = whyIcons[i];
             return (
               <motion.div
@@ -449,7 +301,7 @@ export function Contact() {
   {...fade}
   action="https://api.web3forms.com/submit"
   method="POST"
-  className="space-y-5 rounded-2xl border border-white/10 bg-white/[0.02] p-8 md:p-10"
+  className="space-y-5 rounded-2xl border border-white/10 bg-white/[0.04] p-8 md:p-10"
 >
   <input
     type="hidden"
@@ -467,7 +319,7 @@ export function Contact() {
         required={f !== "company"}
         type={f === "email" ? "email" : "text"}
         maxLength={120}
-        className="w-full rounded-lg border border-white/10 bg-white/5 px-4 py-3 text-white outline-none transition-colors focus:border-[var(--gold)]"
+        className="w-full rounded-lg border border-white/20 bg-white/[0.07] px-4 py-3 text-white outline-none transition-colors focus:border-[var(--gold)]"
       />
     </div>
   ))}
@@ -479,9 +331,9 @@ export function Contact() {
     <textarea
       name="message"
       required
-      rows={4}
+      rows={5}
       maxLength={2000}
-      className="w-full resize-none rounded-lg border border-white/10 bg-white/5 px-4 py-3 text-white outline-none transition-colors focus:border-[var(--gold)]"
+      className="w-full resize-none rounded-lg border border-white/20 bg-white/[0.07] px-4 py-3 text-white outline-none transition-colors focus:border-[var(--gold)]"
     />
   </div>
 
@@ -499,7 +351,8 @@ export function Contact() {
 }
 
 export function Footer() {
- const { t } = useI18n();
+ const { t, lang } = useI18n();
+  const home = lang === "ar" ? "/ar" : "/";
   return (
     <footer className="border-t border-white/10 bg-[var(--onyx-deep)] py-16 text-white/70">
       <div className="container-x">
@@ -527,31 +380,31 @@ export function Footer() {
 
   <ul className="space-y-2 text-sm">
     <li>
-      <a href="#about" className="hover:text-[var(--gold)]">
+      <a href={`${home}#about`} className="hover:text-[var(--gold)]">
         {t("nav.about")}
       </a>
     </li>
 
     <li>
-      <a href="#structure" className="hover:text-[var(--gold)]">
+      <a href={`${home}#struktur`} className="hover:text-[var(--gold)]">
         {t("nav.structure")}
       </a>
     </li>
 
     <li>
-      <a href="#ventures" className="hover:text-[var(--gold)]">
+      <a href={`${home}#projekte`} className="hover:text-[var(--gold)]">
         {t("nav.ventures")}
       </a>
     </li>
 
     <li>
-      <a href="#strategy" className="hover:text-[var(--gold)]">
+      <a href={`${home}#faq`} className="hover:text-[var(--gold)]">
         {t("nav.strategy")}
       </a>
     </li>
 
     <li>
-      <a href="#contact" className="hover:text-[var(--gold)]">
+      <a href={`${home}#kontakt`} className="hover:text-[var(--gold)]">
         {t("nav.contact")}
       </a>
     </li>
@@ -577,7 +430,7 @@ export function Footer() {
             <ul className="space-y-3 text-sm">
               <li className="flex items-center gap-3">
                 <MapPin size={16} className="text-[var(--gold)]" />
-                <span>{t("Düsseldorf , Germany")}</span>
+                <span>{t("contact.location")}</span>
               </li>
               <li className="flex items-center gap-3">
                 <Mail size={16} className="text-[var(--gold)]" />
@@ -596,7 +449,7 @@ export function Footer() {
         </div>
 
         <div className="mt-12 border-t border-white/5 pt-6 text-center text-xs text-white/50">
-          © {(2026)} Crestay Group. All rights reserved. 
+          {t("footer.copyright")} 
         </div>
       </div>
 
@@ -604,6 +457,6 @@ export function Footer() {
   );
 }
 
-export function FAQ(){const{t}=useI18n();return <section id="faq" className="section-dark relative py-24 md:py-32"><div className="container-x"><p className="kicker">{t("faq.title")}</p>{Array.from({length:6},(_,i)=><details className="faq-item" key={i}><summary>{t(`faq.${i+1}.q`)}</summary><p>{t(`faq.${i+1}.a`)}</p></details>)}</div></section>}
+export function FAQ(){const{t}=useI18n();return <section id="faq" className="section-dark relative py-24 md:py-32"><div className="container-x"><Kicker>{t("faq.title")}</Kicker>{Array.from({length:6},(_,i)=><details className="faq-item" key={i}><summary>{t(`faq.${i+1}.q`)}</summary><p>{t(`faq.${i+1}.a`)}</p></details>)}</div></section>}
 
 export function FloatingActions(){const{t}=useI18n();const[show,setShow]=useState(false);useEffect(()=>{const f=()=>setShow(scrollY>=240);addEventListener("scroll",f);return()=>removeEventListener("scroll",f)},[]);return <div className="floating-actions"><a className="whatsapp" href="https://wa.me/4917640550678" target="_blank" rel="noopener noreferrer" aria-label={t("button.whatsapp")}><MessageCircle/></a>{show&&<button className="to-top" onClick={()=>scrollTo({top:0,behavior:"smooth"})} aria-label={t("button.top")}><ArrowUp/></button>}</div>}

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import logoAsset from "../../assets/logo.png";
 import { Menu, X } from "lucide-react";
 import { useI18n } from "../../lib/i18n";
@@ -8,12 +8,14 @@ const links = [
   { id: "about", k: "nav.about" },
   { id: "structure", k: "nav.structure" },
   { id: "ventures", k: "nav.ventures" },
-  { id: "strategy", k: "nav.strategy" },
+  { id: "faq", k: "nav.strategy" },
   { id: "contact", k: "nav.contact" },
 ];
 
 export function Nav() {
   const { t, lang } = useI18n();
+  const { hash } = useLocation();
+  const home = lang === "ar" ? "/ar" : "/";
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -31,7 +33,7 @@ export function Nav() {
   : "" }`}
     >
       <div className="container-x flex h-20 items-center justify-between">
-        <a href="#top" className="flex items-center gap-3">
+        <a href={`${home}#top`} className="flex items-center gap-3">
          <img
   src={logoAsset}
   alt="Crestay Group"
@@ -46,7 +48,7 @@ export function Nav() {
           {links.map((l) => (
             <a
               key={l.id}
-              href={`#${l.id}`}
+              href={`${home}#${l.id}`}
               className="text-sm font-medium tracking-wide text-white/80 transition-all duration-300 hover:text-[var(--gold)]"
             >
               {t(l.k)}
@@ -56,8 +58,8 @@ export function Nav() {
 
         <div className="flex items-center gap-3">
           <div className="hidden items-center gap-1 rounded-full border border-white/10 bg-white/5 p-1 md:flex">
-            <Link to="/" className={`rounded-full px-3 py-1 text-xs font-semibold uppercase transition-colors ${lang === "de" ? "bg-[var(--gold)] text-[var(--onyx-deep)]" : "text-white/60 hover:text-white"}`}>DE</Link>
-            <Link to="/ar" className={`rounded-full px-3 py-1 text-xs font-semibold uppercase transition-colors ${lang === "ar" ? "bg-[var(--gold)] text-[var(--onyx-deep)]" : "text-white/60 hover:text-white"}`}>AR</Link>
+            <Link to={`/${hash}`} className={`rounded-full px-3 py-1 text-xs font-semibold uppercase transition-colors ${lang === "de" ? "bg-[var(--gold)] text-[var(--onyx-deep)]" : "text-white/85 hover:text-white"}`}>DE</Link>
+            <Link to={`/ar/${hash}`} className={`rounded-full px-3 py-1 text-xs font-semibold uppercase transition-colors ${lang === "ar" ? "bg-[var(--gold)] text-[var(--onyx-deep)]" : "text-white/85 hover:text-white"}`}>AR</Link>
           </div>
           <button
             className="text-white lg:hidden"
@@ -75,7 +77,7 @@ export function Nav() {
             {links.map((l) => (
               <a
                 key={l.id}
-                href={`#${l.id}`}
+                href={`${home}#${l.id}`}
                 onClick={() => setOpen(false)}
                 className="text-base text-white/80"
               >
@@ -83,8 +85,8 @@ export function Nav() {
               </a>
             ))}
             <div className="mt-2 flex gap-2">
-              <Link to="/" className="rounded-full border border-white/20 px-3 py-1 text-xs font-semibold uppercase text-white">DE</Link>
-              <Link to="/ar" className="rounded-full border border-white/20 px-3 py-1 text-xs font-semibold uppercase text-white">AR</Link>
+              <Link to={`/${hash}`} className="rounded-full border border-white/20 px-3 py-1 text-xs font-semibold uppercase text-white">DE</Link>
+              <Link to={`/ar/${hash}`} className="rounded-full border border-white/20 px-3 py-1 text-xs font-semibold uppercase text-white">AR</Link>
             </div>
           </div>
         </div>
