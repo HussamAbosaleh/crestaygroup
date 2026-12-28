@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import logoAsset from "../../assets/logo.png";
+import nexusLogo from "../../assets/nexus-logo.jpg";
 import heroGroup from "../../assets/hero-group.jpg";
 import nexusDashboard from "../../assets/nexus-dashboard.webp";
 import crestayWebsite from "../../assets/crestay-website.jpg";
@@ -207,7 +208,7 @@ export function Structure() {
           <div className="rounded-full border border-[var(--gold)]/40 bg-[var(--gold)]/10 px-6 py-3 font-display text-lg tracking-wide text-white">CRESTAY <span className="gold-text">GROUP</span></div>
           <div className="my-4 h-8 w-px bg-gradient-to-b from-[var(--gold)]/60 to-transparent" />
           <div className="grid w-full gap-6 md:grid-cols-2">
-            {[{image:logoAsset2,title:t("struct.crestay.t"),body:t("struct.crestay.b")},{image:logoAsset,title:"Crestay Nexus",body:t("struct.nexus")}].map(item=><motion.div key={item.title} {...fade} className="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] p-8 text-center transition-all hover:-translate-y-1 hover:border-[var(--gold)]/40"><div className="mx-auto flex h-28 w-28 items-center justify-center rounded-xl bg-[var(--onyx-deep)]"><img src={item.image} alt="" className="h-25 w-25 rounded-md"/></div><h3 className="mt-6 font-display text-2xl text-white">{item.title}</h3><p className="mt-2 text-sm text-white/60">{item.body}</p></motion.div>)}
+            {[{image:logoAsset2,title:t("struct.crestay.t"),body:t("struct.crestay.b")},{image:nexusLogo,title:"Crestay Nexus",body:t("struct.nexus")}].map(item=><motion.div key={item.title} {...fade} className="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] p-8 text-center transition-all hover:-translate-y-1 hover:border-[var(--gold)]/40"><div className="mx-auto flex h-28 w-28 items-center justify-center rounded-xl bg-[var(--onyx-deep)]"><img src={item.image} alt="" className="h-25 w-25 rounded-md"/></div><h3 className="mt-6 font-display text-2xl text-white">{item.title}</h3><p className="mt-2 text-sm text-white/60">{item.body}</p></motion.div>)}
           </div>
         </div>
       </div>
