@@ -10,8 +10,7 @@
     { "source": "/ar/privacy", "destination": "/ar/privacy/index.html" },
     { "source": "/ar/legal-notice", "destination": "/ar/legal-notice/index.html" },
     { "source": "/privacy", "destination": "/privacy/index.html" },
-    { "source": "/legal-notice", "destination": "/legal-notice/index.html" },
-    { "source": "/((?!assets/|favicon\\.ico|apple-touch-icon\\.png|og-image\\.jpg|sitemap\\.xml|robots\\.txt|404\\.html).*)", "destination": "/404.html", "status": 404 }
+    { "source": "/legal-notice", "destination": "/legal-notice/index.html" }
   ],
   "headers": [
     { "source": "/(.*)", "headers": [
