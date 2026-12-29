@@ -1,11 +1,11 @@
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import logoAsset from "../../assets/logo.png";
-import nexusLogo from "../../assets/nexus-logo.jpg";
-import heroGroup from "../../assets/hero-group.jpg";
+import nexusLogo from "../../assets/nexus-logo.webp";
+import heroGroup from "../../assets/hero-group.webp";
 import nexusDashboard from "../../assets/nexus-dashboard.webp";
-import crestayWebsite from "../../assets/crestay-website.jpg";
-import logoAsset2 from "../../assets/logo2.png";
+import crestayWebsite from "../../assets/crestay-website.webp";
+import logoAsset2 from "../../assets/logo2.webp";
 
 import { useI18n } from "../../lib/i18n";
 import { Link } from "react-router-dom";
@@ -37,11 +37,11 @@ const fade = {
   transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] as const },
 };
 
-function Kicker({ children }: { children: React.ReactNode }) {
+function Kicker({ children, className = "text-[var(--gold)]" }: { children: React.ReactNode; className?: string }) {
   return (
     <div className="mb-5 flex items-center gap-3">
       <span className="h-px w-10 bg-[var(--gold)]" />
-      <span className="text-xs font-semibold uppercase tracking-[0.25em] text-[var(--gold)]">
+      <span className={`text-xs font-semibold uppercase tracking-[0.25em] ${className}`}>
         {children}
       </span>
     </div>
@@ -79,7 +79,7 @@ export function Hero() {
       />
       <div className="container-x relative">
         <motion.div {...fade} className="max-w-2xl">
-          <Kicker>{t("hero.kicker")}</Kicker>
+          <Kicker className="text-white">{t("hero.kicker")}</Kicker>
           <h1 className="font-display text-5xl leading-[1.05] tracking-tight text-white md:text-6xl">{t("hero.title")}</h1>
           <p className="mt-8 max-w-xl text-lg text-white/70 md:text-xl">{t("hero.sub")}</p>
           <div className="mt-10 flex flex-wrap items-center gap-3"><a href="#ventures" className="group inline-flex items-center gap-2 rounded-full bg-[var(--gold)] px-7 py-3.5 text-sm font-semibold text-[var(--onyx-deep)]">{t("hero.cta1")}<ArrowUpRight size={16}/></a><a href="#contact" className="inline-flex items-center gap-2 rounded-full border border-[var(--gold)]/40 px-7 py-3.5 text-sm font-semibold text-white">{t("hero.cta2")}</a></div>

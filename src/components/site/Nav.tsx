@@ -36,7 +36,7 @@ export function Nav() {
         <a href={`${home}#top`} className="flex items-center gap-3">
          <img
   src={logoAsset}
-  alt="Crestay Group"
+  alt=""
   className="h-11 w-11 rounded-lg object-cover sm:h-15 sm:w-15"
 />
          <span className="font-medium display text-[13px] tracking-[0.1em] text-white sm:text-xl sm:tracking-[0.2em]">
