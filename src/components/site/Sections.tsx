@@ -472,7 +472,7 @@ export function Footer() {
         </div>
 
         <div className="mt-12 border-t border-white/5 pt-6 text-center text-xs text-white/50">
-          {t("footer.copyright")} 
+          {t('footer.copyright').replace('{year}', String(new Date().getFullYear()))} 
         </div>
       </div>
 
