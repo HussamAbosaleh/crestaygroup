@@ -96,7 +96,7 @@ export function About() {
     <section id="about" className="bg-background py-24 md:py-32">
       <div className="container-x grid gap-12 md:grid-cols-12 md:gap-16">
         <motion.div {...fade} className="md:col-span-5">
-          <Kicker>{t("about.kicker")}</Kicker>
+          <Kicker className="text-[var(--onyx-deep)]">{t("about.kicker")}</Kicker>
           <h2 className="text-4xl leading-tight text-foreground md:text-[3.3rem]">
             {t("about.title")}
           </h2>
